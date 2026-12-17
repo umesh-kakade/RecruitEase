@@ -1,0 +1,973 @@
+
+/* =========================================
+   RECRUITEASE - HR DASHBOARD
+   Premium SaaS Dashboard Design
+========================================= */
+
+.hr-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f7fb;
+  color: #172033;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.hr-main {
+  flex: 1;
+  min-width: 0;
+  padding: 32px 38px;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   TOP HEADER
+========================================= */
+
+.hr-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.hr-page-heading {
+  min-width: 0;
+}
+
+.hr-eyebrow {
+  display: inline-block;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 9px;
+}
+
+.hr-page-heading h1 {
+  margin: 0;
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  color: #172033;
+}
+
+.hr-page-heading p {
+  margin: 8px 0 0;
+  color: #7b8799;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   REFRESH BUTTON
+========================================= */
+
+.hr-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 17px;
+  border: 1px solid #e1e7f0;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.hr-refresh-btn:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #2563eb;
+}
+
+.hr-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.hr-spin {
+  animation: hr-rotate 1s linear infinite;
+}
+
+@keyframes hr-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   WELCOME BANNER
+========================================= */
+
+.hr-welcome-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  min-height: 180px;
+  padding: 30px 35px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #172b55 0%, #214c91 65%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(30, 64, 130, 0.12);
+}
+
+.hr-welcome-banner::before,
+.hr-welcome-banner::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hr-welcome-banner::before {
+  width: 260px;
+  height: 260px;
+  right: 90px;
+  top: -160px;
+}
+
+.hr-welcome-banner::after {
+  width: 210px;
+  height: 210px;
+  right: -70px;
+  bottom: -140px;
+}
+
+.hr-welcome-banner > div:first-child {
+  position: relative;
+  z-index: 1;
+  max-width: 570px;
+}
+
+.hr-welcome-banner span {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #bfdbfe;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.6px;
+}
+
+.hr-welcome-banner h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+}
+
+.hr-welcome-banner p {
+  max-width: 510px;
+  margin: 10px 0 0;
+  color: #dbeafe;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.hr-banner-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.hr-section {
+  margin-bottom: 32px;
+}
+
+.hr-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 19px;
+}
+
+.hr-section-heading h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+
+.hr-section-heading p {
+  margin: 6px 0 0;
+  color: #8994a5;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   STATISTICS GRID
+========================================= */
+
+.hr-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.hr-stat-card {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid #e9edf4;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hr-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(15, 23, 42, 0.07);
+}
+
+.hr-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.hr-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+}
+
+.hr-stat-icon.blue {
+  background: #eaf1ff;
+  color: #356be7;
+}
+
+.hr-stat-icon.purple {
+  background: #f1eaff;
+  color: #8755d8;
+}
+
+.hr-stat-icon.orange {
+  background: #fff2df;
+  color: #e99a26;
+}
+
+.hr-stat-icon.cyan {
+  background: #e1f8fa;
+  color: #0891b2;
+}
+
+.hr-stat-icon.green {
+  background: #e4f8ed;
+  color: #19985c;
+}
+
+.hr-stat-icon.red {
+  background: #ffebeb;
+  color: #e34e4e;
+}
+
+.hr-stat-arrow {
+  color: #c3ccd9;
+}
+
+.hr-stat-card h3 {
+  margin: 0 0 5px;
+  color: #172033;
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.hr-stat-card h4 {
+  margin: 0;
+  color: #344256;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hr-stat-card > p {
+  margin: 8px 0 0;
+  color: #99a3b2;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   RECENT ACTIVITY
+========================================= */
+
+.hr-activity-section {
+  margin-top: 35px;
+}
+
+.hr-activity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.hr-activity-panel {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid #e9edf4;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.hr-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 19px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.hr-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hr-panel-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 41px;
+  height: 41px;
+  flex-shrink: 0;
+  border-radius: 10px;
+}
+
+.hr-panel-icon.blue {
+  background: #eaf1ff;
+  color: #356be7;
+}
+
+.hr-panel-icon.purple {
+  background: #f1eaff;
+  color: #8755d8;
+}
+
+.hr-panel-title h3 {
+  margin: 0;
+  color: #263449;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.hr-panel-title p {
+  margin: 5px 0 0;
+  color: #99a3b2;
+  font-size: 11px;
+}
+
+.hr-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 27px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #526176;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+/* =========================================
+   RECENT JOB ITEMS
+========================================= */
+
+.hr-activity-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.hr-job-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 17px 0;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.hr-job-item:last-child {
+  border-bottom: none;
+  padding-bottom: 3px;
+}
+
+.hr-job-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #eff5ff;
+  color: #356be7;
+}
+
+.hr-job-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.hr-job-info h4,
+.hr-application-info h4 {
+  margin: 0 0 5px;
+  color: #29364b;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.hr-job-info p,
+.hr-application-info p {
+  margin: 0 0 8px;
+  color: #8994a5;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.hr-job-info span,
+.hr-application-info > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #a0a9b7;
+  font-size: 10px;
+}
+
+/* =========================================
+   RECENT APPLICATION ITEMS
+========================================= */
+
+.hr-application-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.hr-application-item:last-child {
+  border-bottom: none;
+  padding-bottom: 3px;
+}
+
+.hr-candidate-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #eeeaff;
+  color: #7555c9;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.hr-application-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.hr-application-info h4 {
+  margin-bottom: 5px;
+}
+
+.hr-application-info p {
+  margin-bottom: 7px;
+}
+
+/* =========================================
+   APPLICATION STATUS BADGES
+========================================= */
+
+.hr-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 750;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.hr-status.applied {
+  background: #fff4dc;
+  color: #b7791f;
+}
+
+.hr-status.shortlisted {
+  background: #e9f1ff;
+  color: #3265cf;
+}
+
+.hr-status.selected {
+  background: #e5f8ed;
+  color: #16834e;
+}
+
+.hr-status.rejected {
+  background: #ffeded;
+  color: #d64545;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.hr-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 190px;
+  color: #b4bfce;
+}
+
+.hr-empty p {
+  margin: 0;
+  color: #98a3b2;
+  font-size: 12px;
+}
+
+/* =========================================
+   LOADING AND ERROR
+========================================= */
+
+.hr-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.hr-error {
+  padding: 15px 18px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.hr-dashboard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 40px;
+  padding: 18px 0 5px;
+  border-top: 1px solid #e8edf3;
+  color: #9aa5b5;
+  font-size: 11px;
+}
+
+.hr-dashboard-footer span:first-child {
+  color: #64748b;
+  font-weight: 750;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .hr-main {
+    padding: 27px 25px;
+  }
+
+  .hr-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hr-activity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+  .hr-main {
+    width: 100%;
+    padding: 21px 15px;
+  }
+
+  .hr-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .hr-page-heading h1 {
+    font-size: 23px;
+  }
+
+  .hr-page-heading p {
+    font-size: 12px;
+  }
+
+  .hr-refresh-btn {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+
+  .hr-welcome-banner {
+    min-height: auto;
+    padding: 23px 20px;
+    margin-bottom: 27px;
+    border-radius: 13px;
+  }
+
+  .hr-welcome-banner h2 {
+    font-size: 22px;
+  }
+
+  .hr-welcome-banner p {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .hr-welcome-banner span {
+    font-size: 9px;
+  }
+
+  .hr-banner-icon {
+    width: 53px;
+    height: 53px;
+    border-radius: 13px;
+  }
+
+  .hr-banner-icon svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .hr-section-heading h2 {
+    font-size: 17px;
+  }
+
+  .hr-section-heading p {
+    font-size: 11px;
+  }
+
+  .hr-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .hr-stat-card {
+    padding: 15px;
+    border-radius: 11px;
+  }
+
+  .hr-stat-top {
+    margin-bottom: 15px;
+  }
+
+  .hr-stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+
+  .hr-stat-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .hr-stat-card h3 {
+    font-size: 24px;
+  }
+
+  .hr-stat-card h4 {
+    font-size: 11px;
+  }
+
+  .hr-stat-card > p {
+    font-size: 9px;
+  }
+
+  .hr-activity-section {
+    margin-top: 28px;
+  }
+
+  .hr-activity-grid {
+    gap: 15px;
+  }
+
+  .hr-activity-panel {
+    padding: 17px 14px;
+    border-radius: 12px;
+  }
+
+  .hr-panel-title {
+    gap: 9px;
+  }
+
+  .hr-panel-title h3 {
+    font-size: 12px;
+  }
+
+  .hr-panel-title p {
+    font-size: 10px;
+  }
+
+  .hr-panel-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .hr-job-item {
+    gap: 10px;
+    padding: 14px 0;
+  }
+
+  .hr-job-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hr-job-info h4,
+  .hr-application-info h4 {
+    font-size: 12px;
+  }
+
+  .hr-application-item {
+    align-items: flex-start;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+
+  .hr-candidate-avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 12px;
+  }
+
+  .hr-application-item .hr-status {
+    margin-left: 43px;
+  }
+
+  .hr-dashboard-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .hr-main {
+    padding: 17px 11px;
+  }
+
+  .hr-stats-grid {
+    gap: 8px;
+  }
+
+  .hr-stat-card {
+    padding: 12px;
+  }
+
+  .hr-stat-card h3 {
+    font-size: 21px;
+  }
+
+  .hr-welcome-banner {
+    padding: 19px 15px;
+  }
+
+  .hr-banner-icon {
+    display: none;
+  }
+
+  .hr-activity-panel {
+    padding: 14px 11px;
+  }
+}
+
+
+
+/* =========================================
+   HR SIDEBAR - RESTORED DESIGN
+========================================= */
+
+.hr-sidebar {
+  width: 250px;
+  min-width: 250px;
+  min-height: 100vh;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 18px 22px;
+  background: #172b4d;
+  color: #ffffff;
+  box-sizing: border-box;
+  z-index: 100;
+}
+
+.hr-logo {
+  margin: 0 0 7px;
+  padding: 0 12px;
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.hr-role {
+  margin: 0 0 38px;
+  padding: 0 13px;
+  color: #9db2d1;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hr-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.hr-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  border-radius: 9px;
+  color: #c2cfe1;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 550;
+  transition: all 0.2s ease;
+}
+
+.hr-nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.hr-nav-link.active {
+  background: #3268ce;
+  color: #ffffff;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+.hr-nav-link svg {
+  flex-shrink: 0;
+}
+
+.hr-logout {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 13px;
+  width: 100%;
+  margin-top: auto;
+  padding: 13px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fca5a5;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hr-logout:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ffffff;
+}
+
+/* Sidebar responsive */
+@media (max-width: 650px) {
+  .hr-sidebar {
+    width: 190px;
+    min-width: 190px;
+    padding: 23px 11px 16px;
+  }
+
+  .hr-logo {
+    font-size: 21px;
+    padding: 0 9px;
+  }
+
+  .hr-role {
+    margin-bottom: 27px;
+    padding: 0 10px;
+  }
+
+  .hr-nav-link {
+    gap: 9px;
+    padding: 12px 9px;
+    font-size: 12px;
+  }
+
+  .hr-logout {
+    padding: 12px 9px;
+    font-size: 12px;
+  }
+}

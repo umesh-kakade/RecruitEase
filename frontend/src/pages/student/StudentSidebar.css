@@ -1,0 +1,239 @@
+
+/* ==============================
+   SIDEBAR
+============================== */
+
+.student-sidebar {
+    width: 260px;
+    min-width: 260px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    background: linear-gradient(180deg, #111827 0%, #172033 100%);
+    color: #fff;
+    padding: 28px 18px 22px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+/* ==============================
+   LOGO
+============================== */
+
+.student-sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 38px;
+}
+
+.student-logo-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, #4f46e5, #818cf8);
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
+}
+
+.student-sidebar-logo h2 {
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+    margin: 0;
+    color: #fff;
+}
+
+.student-sidebar-logo span {
+    display: block;
+    color: #9ca3af;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    margin-top: 5px;
+}
+
+/* ==============================
+   NAVIGATION
+============================== */
+
+.student-sidebar-heading {
+    color: #6b7280;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0 13px;
+    margin: 0 0 13px;
+}
+
+.student-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.student-sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border-radius: 10px;
+    color: #9ca3af;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.student-sidebar-nav a:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    transform: translateX(3px);
+}
+
+.student-sidebar-nav a.active {
+    background: linear-gradient(110deg, #4f46e5, #6366f1);
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.25);
+}
+
+.student-sidebar-nav a svg {
+    flex-shrink: 0;
+}
+
+/* ==============================
+   SIDEBAR BOTTOM
+============================== */
+
+.student-sidebar-bottom {
+    margin-top: auto;
+}
+
+.student-sidebar-help {
+    padding: 16px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.student-sidebar-help p {
+    margin: 0 0 7px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.student-sidebar-help span {
+    display: block;
+    color: #9ca3af;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* ==============================
+   LOGOUT
+============================== */
+
+.student-logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    background: transparent;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    color: #fca5a5;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.student-logout-btn:hover {
+    background: #7f1d1d;
+    border-color: #7f1d1d;
+    color: white;
+}
+
+/* ==============================
+   MOBILE TOGGLE
+============================== */
+
+.student-sidebar-toggle {
+    display: none;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 10px;
+    background: #4f46e5;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 1102;
+}
+
+/* ==============================
+   MOBILE OVERLAY
+============================== */
+
+.student-sidebar-overlay {
+    display: none;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+
+    .student-sidebar-toggle {
+        display: flex;
+    }
+
+    .student-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 270px;
+        min-width: 270px;
+        height: 100dvh;
+        padding-top: 75px;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        overflow-y: auto;
+        z-index: 1101;
+        box-shadow: 8px 0 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .student-sidebar.sidebar-open {
+        transform: translateX(0);
+    }
+
+    .student-sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: none;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1100;
+        cursor: pointer;
+    }
+
+    .student-sidebar-logo {
+        padding-bottom: 30px;
+    }
+}

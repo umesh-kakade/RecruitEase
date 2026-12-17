@@ -1,0 +1,525 @@
+
+/* Main Layout */
+.admin-page-layout {
+    min-height: 100vh;
+    background: #f8fafc;
+}
+
+.admin-page-layout .admin-content {
+    width: calc(100% - 260px);
+    min-height: 100vh;
+    margin-left: 260px;
+    padding: 35px;
+}
+
+/* Page Header */
+.companies-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.companies-breadcrumb {
+    display: block;
+    color: #8b5cf6;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.companies-header h1 {
+    color: #1e293b;
+    font-size: 29px;
+    font-weight: 750;
+    margin: 0 0 8px;
+}
+
+.companies-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.companies-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Buttons */
+.companies-add-btn,
+.companies-refresh-btn,
+.companies-cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.companies-add-btn {
+    color: white;
+    background: #7c3aed;
+    border: 1px solid #7c3aed;
+}
+
+.companies-add-btn:hover {
+    background: #6d28d9;
+    border-color: #6d28d9;
+    transform: translateY(-1px);
+}
+
+.companies-add-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.companies-refresh-btn {
+    color: #475569;
+    background: white;
+    border: 1px solid #e2e8f0;
+}
+
+.companies-refresh-btn:hover {
+    color: #7c3aed;
+    border-color: #c4b5fd;
+}
+
+.companies-cancel-btn {
+    color: #475569;
+    background: white;
+    border: 1px solid #cbd5e1;
+}
+
+.companies-cancel-btn:hover {
+    background: #f1f5f9;
+}
+
+/* Summary Card */
+.companies-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    width: fit-content;
+    min-width: 245px;
+    padding: 20px 24px;
+    margin-bottom: 25px;
+    background: white;
+    border: 1px solid #e9e5f5;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.companies-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 51px;
+    height: 51px;
+    color: #7c3aed;
+    background: #f3e8ff;
+    border-radius: 12px;
+}
+
+.companies-summary-card span {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.companies-summary-card h2 {
+    color: #1e293b;
+    font-size: 25px;
+    margin: 4px 0 0;
+}
+
+/* Alerts */
+.companies-alert {
+    padding: 13px 16px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.companies-error {
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.companies-success {
+    color: #15803d;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+/* Form Card */
+.companies-form-card,
+.companies-table-card {
+    padding: 25px;
+    margin-bottom: 25px;
+    background: white;
+    border: 1px solid #e9e5f5;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.companies-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.companies-section-heading h2 {
+    color: #1e293b;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.companies-section-heading p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 0;
+}
+
+.companies-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.companies-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.companies-full-width {
+    grid-column: 1 / -1;
+}
+
+.companies-field label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.companies-field input,
+.companies-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    color: #1e293b;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.companies-field input:focus,
+.companies-field textarea:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px #f3e8ff;
+}
+
+.companies-field textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.companies-field input::placeholder,
+.companies-field textarea::placeholder {
+    color: #a1a1aa;
+}
+
+.companies-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+/* Table Card */
+.companies-count {
+    padding: 7px 12px;
+    color: #7c3aed;
+    background: #f5f3ff;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.companies-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.companies-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.companies-table thead {
+    background: #f8fafc;
+}
+
+.companies-table th {
+    padding: 15px 13px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.companies-table td {
+    padding: 15px 13px;
+    color: #475569;
+    font-size: 13px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.companies-table tbody tr:hover {
+    background: #faf9ff;
+}
+
+.companies-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.company-id {
+    color: #8b5cf6;
+    font-weight: 600;
+}
+
+.company-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 160px;
+}
+
+.company-table-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    color: #7c3aed;
+    background: #f3e8ff;
+    border-radius: 9px;
+}
+
+.company-name-cell strong {
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.company-location,
+.company-website {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.company-location {
+    color: #64748b;
+}
+
+.company-website {
+    color: #7c3aed;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.company-website:hover {
+    color: #5b21b6;
+    text-decoration: underline;
+}
+
+.company-description {
+    display: block;
+    max-width: 190px;
+    overflow: hidden;
+    color: #64748b;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.company-muted {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.company-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.company-edit-btn,
+.company-delete-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.company-edit-btn {
+    color: #7c3aed;
+    background: #f5f3ff;
+    border: 1px solid #ede9fe;
+}
+
+.company-edit-btn:hover {
+    color: white;
+    background: #7c3aed;
+}
+
+.company-delete-btn {
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fee2e2;
+}
+
+.company-delete-btn:hover {
+    color: white;
+    background: #dc2626;
+}
+
+/* Loading and Empty State */
+.companies-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    gap: 12px;
+    color: #7c3aed;
+}
+
+.companies-loading p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.companies-spin {
+    animation: companies-spin 1s linear infinite;
+}
+
+@keyframes companies-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.companies-empty {
+    height: 190px;
+    text-align: center;
+    color: #94a3b8 !important;
+}
+
+.companies-empty svg {
+    display: block;
+    margin: 0 auto 10px;
+    color: #c4b5fd;
+}
+
+.companies-empty strong,
+.companies-empty span {
+    display: block;
+}
+
+.companies-empty strong {
+    color: #475569;
+    margin-bottom: 5px;
+}
+
+.companies-empty span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .admin-page-layout .admin-content {
+        width: 100%;
+        margin-left: 0;
+        padding: 75px 20px 25px;
+    }
+
+    .companies-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .companies-header-actions {
+        width: 100%;
+    }
+
+    .companies-header-actions button {
+        flex: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-page-layout .admin-content {
+        padding: 75px 15px 20px;
+    }
+
+    .companies-header h1 {
+        font-size: 24px;
+    }
+
+    .companies-form-card,
+    .companies-table-card {
+        padding: 18px 14px;
+    }
+
+    .companies-form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .companies-full-width {
+        grid-column: auto;
+    }
+
+    .companies-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .companies-form-actions {
+        flex-direction: column;
+    }
+
+    .companies-form-actions button {
+        width: 100%;
+    }
+}

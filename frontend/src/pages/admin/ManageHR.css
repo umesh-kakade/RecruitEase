@@ -1,0 +1,514 @@
+
+/* =====================================
+   MANAGE HR - MAIN LAYOUT
+===================================== */
+
+.admin-page-layout {
+    min-height: 100vh;
+    background: #f8fafc;
+}
+
+.admin-page-layout .admin-hr-page {
+    width: calc(100% - 260px);
+    min-height: 100vh;
+    margin-left: 260px;
+    padding: 36px 40px;
+    box-sizing: border-box;
+    background: #f8fafc;
+    color: #1e293b;
+    font-family: inherit;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.admin-hr-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.admin-hr-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.admin-hr-breadcrumb svg {
+    color: #6366f1;
+}
+
+.admin-hr-header h1 {
+    margin: 0 0 9px;
+    color: #0f172a;
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+}
+
+.admin-hr-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =====================================
+   HEADER BUTTONS
+===================================== */
+
+.admin-hr-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-hr-add,
+.admin-hr-refresh,
+.admin-hr-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.admin-hr-add {
+    border: 1px solid #7c3aed;
+    background: #7c3aed;
+    color: #ffffff;
+}
+
+.admin-hr-add:hover:not(:disabled) {
+    background: #6d28d9;
+    border-color: #6d28d9;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+}
+
+.admin-hr-refresh,
+.admin-hr-cancel {
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+}
+
+.admin-hr-refresh:hover:not(:disabled),
+.admin-hr-cancel:hover {
+    border-color: #c7d2fe;
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.admin-hr-add:disabled,
+.admin-hr-refresh:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   SUMMARY CARD
+===================================== */
+
+.admin-hr-summary {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    width: fit-content;
+    min-width: 260px;
+    margin-bottom: 28px;
+    padding: 22px 25px;
+    border: 1px solid #e8edf5;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.admin-hr-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #f5f3ff;
+    color: #7c3aed;
+}
+
+.admin-hr-summary span {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-hr-summary h2 {
+    margin: 6px 0 0;
+    color: #0f172a;
+    font-size: 29px;
+    font-weight: 750;
+}
+
+/* =====================================
+   ALERT MESSAGES
+===================================== */
+
+.admin-hr-alert {
+    display: flex;
+    align-items: center;
+    padding: 14px 17px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.admin-hr-alert.error-msg {
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.admin-hr-alert.success-msg {
+    border: 1px solid #bbf7d0;
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+/* =====================================
+   FORM AND TABLE CARDS
+===================================== */
+
+.admin-hr-form-card,
+.admin-hr-table-card {
+    width: 100%;
+    margin-bottom: 25px;
+    padding: 25px;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+    box-sizing: border-box;
+}
+
+.admin-hr-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.admin-hr-card-heading h2 {
+    margin: 0 0 7px;
+    color: #1e293b;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.admin-hr-card-heading p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.admin-hr-count {
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #f5f3ff;
+    color: #7c3aed;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =====================================
+   CREATE HR FORM
+===================================== */
+
+.admin-hr-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.admin-hr-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.admin-hr-field label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.admin-hr-field input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.admin-hr-field input:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.admin-hr-field input::placeholder {
+    color: #a0aec0;
+}
+
+.admin-hr-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* =====================================
+   HR TABLE
+===================================== */
+
+.admin-hr-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 9px;
+}
+
+.admin-hr-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.admin-hr-table thead {
+    background: #f8fafc;
+}
+
+.admin-hr-table th {
+    padding: 16px 18px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.admin-hr-table td {
+    padding: 17px 18px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.admin-hr-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.admin-hr-table tbody tr:hover {
+    background: #faf9ff;
+}
+
+.admin-hr-name {
+    color: #1e293b !important;
+    font-weight: 650;
+}
+
+.admin-hr-role {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #f5f3ff;
+    color: #7c3aed;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.admin-hr-empty,
+.admin-hr-loading {
+    padding: 30px !important;
+    color: #94a3b8 !important;
+    text-align: center;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1100px) {
+    .admin-page-layout .admin-hr-page {
+        padding: 30px 25px;
+    }
+
+    .admin-hr-form-grid {
+        gap: 16px;
+    }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 768px) {
+    .admin-page-layout .admin-hr-page {
+        width: 100%;
+        margin-left: 0;
+        padding: 90px 18px 25px;
+    }
+
+    .admin-hr-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        margin-bottom: 28px;
+    }
+
+    .admin-hr-header h1 {
+        font-size: 25px;
+    }
+
+    .admin-hr-header-actions {
+        width: 100%;
+    }
+
+    .admin-hr-header-actions button {
+        flex: 1;
+    }
+
+    .admin-hr-summary {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .admin-hr-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-hr-form-card,
+    .admin-hr-table-card {
+        padding: 20px;
+    }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+    .admin-page-layout .admin-hr-page {
+        padding: 85px 14px 22px;
+    }
+
+    .admin-hr-header h1 {
+        font-size: 23px;
+    }
+
+    .admin-hr-header p {
+        font-size: 13px;
+    }
+
+    .admin-hr-header-actions {
+        gap: 9px;
+    }
+
+    .admin-hr-header-actions button {
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    .admin-hr-summary {
+        padding: 18px;
+    }
+
+    .admin-hr-form-card,
+    .admin-hr-table-card {
+        padding: 17px;
+    }
+
+    .admin-hr-card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-hr-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .admin-hr-form-actions button {
+        width: 100%;
+    }
+
+    .admin-hr-table th,
+    .admin-hr-table td {
+        padding: 14px;
+    }
+}
+
+
+/* HR TABLE ACTION BUTTONS */
+
+.admin-hr-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.admin-hr-edit-btn,
+.admin-hr-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-hr-edit-btn {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.admin-hr-edit-btn:hover {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.admin-hr-delete-btn {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.admin-hr-delete-btn:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+}

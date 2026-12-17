@@ -1,0 +1,37 @@
+
+# Java / Spring Boot
+backend/target/
+*.class
+*.jar
+*.war
+
+# React / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+
+# Backend configuration containing local credentials
+backend/src/main/resources/application.properties
+
+
+# Uploaded resumes and user files
+backend/uploads/
