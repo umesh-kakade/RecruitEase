@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://10.48.209.181:8080/api"
+  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api"
 });
 
 api.interceptors.request.use((config) => {
@@ -12,9 +12,6 @@ api.interceptors.request.use((config) => {
     config.headers.Authorization = `Bearer ${token}`;
   }
 
-  // Remove JSON Content-Type for FormData requests.
-  // The browser will automatically set multipart/form-data
-  // with the correct boundary.
   if (config.data instanceof FormData) {
     delete config.headers["Content-Type"];
   } else if (config.data && !(config.data instanceof FormData)) {
