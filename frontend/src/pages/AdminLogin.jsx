@@ -5,7 +5,7 @@ function AdminLogin() {
         <Login
             expectedRole="ADMIN"
             loginTitle="Admin"
-            dashboardPath="/admin"
+            dashboardPath="/admin/dashboard"
             showRegister={false}
         />
     );

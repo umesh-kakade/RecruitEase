@@ -23,6 +23,12 @@
   overflow-x: hidden;
 }
 
+.hr-main-content {
+    margin-left: 260px;
+    min-width: 0;
+    min-height: 100vh;
+}
+
 /* =========================================
    TOP HEADER
 ========================================= */
@@ -847,127 +853,230 @@
 
 
 /* =========================================
-   HR SIDEBAR - RESTORED DESIGN
+   HR SIDEBAR - FIXED POSITION
 ========================================= */
 
 .hr-sidebar {
-  width: 250px;
-  min-width: 250px;
-  min-height: 100vh;
-  height: 100vh;
-  position: sticky;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 30px 18px 22px;
-  background: #172b4d;
-  color: #ffffff;
-  box-sizing: border-box;
-  z-index: 100;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: 260px;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px 18px 22px;
+    box-sizing: border-box;
+
+    background: #172b4d;
+    color: #ffffff;
+
+    z-index: 1000;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #526987 transparent;
 }
 
 .hr-logo {
-  margin: 0 0 7px;
-  padding: 0 12px;
-  color: #ffffff;
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: -0.8px;
+    margin: 0 0 7px;
+    padding: 0 12px;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    flex-shrink: 0;
 }
 
 .hr-role {
-  margin: 0 0 38px;
-  padding: 0 13px;
-  color: #9db2d1;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
+    margin: 0 0 38px;
+    padding: 0 13px;
+    color: #9db2d1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    flex-shrink: 0;
 }
 
 .hr-sidebar nav {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1;
 }
 
 .hr-nav-link {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 13px 14px;
-  border-radius: 9px;
-  color: #c2cfe1;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 550;
-  transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border-radius: 9px;
+    color: #c2cfe1;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 550;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
 }
 
 .hr-nav-link:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
+    background: rgba(255,255,255,0.08);
+    color: #ffffff;
 }
 
 .hr-nav-link.active {
-  background: #3268ce;
-  color: #ffffff;
-  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+    background: #3268ce;
+    color: #ffffff;
 }
 
 .hr-nav-link svg {
-  flex-shrink: 0;
+    flex-shrink: 0;
 }
 
 .hr-logout {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 13px;
-  width: 100%;
-  margin-top: auto;
-  padding: 13px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.05);
-  color: #fca5a5;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    margin-top: auto;
+    padding: 13px 14px;
+
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 9px;
+
+    background: rgba(255,255,255,0.05);
+    color: #fca5a5;
+
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
 }
 
-.hr-logout:hover {
-  background: rgba(239, 68, 68, 0.15);
-  border-color: rgba(239, 68, 68, 0.3);
-  color: #ffffff;
+/* =========================================
+   MOBILE MENU BUTTON
+========================================= */
+
+.hr-mobile-menu-btn {
+    display: none;
 }
 
-/* Sidebar responsive */
-@media (max-width: 650px) {
-  .hr-sidebar {
-    width: 190px;
-    min-width: 190px;
-    padding: 23px 11px 16px;
-  }
+.hr-sidebar-overlay {
+    display: none;
+}
 
-  .hr-logo {
-    font-size: 21px;
-    padding: 0 9px;
-  }
+/* =========================================
+   MOBILE SIDEBAR
+========================================= */
 
-  .hr-role {
-    margin-bottom: 27px;
-    padding: 0 10px;
-  }
+@media (max-width: 768px) {
 
-  .hr-nav-link {
-    gap: 9px;
-    padding: 12px 9px;
-    font-size: 12px;
-  }
+    .hr-sidebar {
+        width: 260px;
+        min-width: 260px;
+        height: 100vh;
+        height: 100dvh;
 
-  .hr-logout {
-    padding: 12px 9px;
-    font-size: 12px;
-  }
+        padding: 75px 18px 22px;
+
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+
+        z-index: 1100;
+    }
+
+    .hr-sidebar.hr-sidebar-open {
+        transform: translateX(0);
+    }
+
+    .hr-mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        position: fixed;
+        top: 15px;
+        left: 15px;
+
+        width: 42px;
+        height: 42px;
+
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+
+        background: #ffffff;
+        color: #172b4d;
+
+        box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+
+        z-index: 1200;
+        cursor: pointer;
+    }
+
+    .hr-sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+
+        background: rgba(15, 23, 42, 0.55);
+
+        z-index: 1050;
+    }
+
+    .hr-main-content {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .hr-logo {
+        font-size: 23px;
+    }
+}
+
+/* =========================================
+   DESKTOP CONTENT POSITION
+========================================= */
+
+@media (min-width: 769px) {
+    .hr-main-content {
+        margin-left: 260px;
+        min-width: 0;
+    }
+}
+
+
+/* Fix dashboard content overlapping fixed sidebar */
+
+@media (min-width: 769px) {
+    .hr-layout {
+        display: block;
+    }
+
+    .hr-main,
+    .hr-main-content {
+        margin-left: 260px;
+        width: calc(100% - 260px);
+        min-width: 0;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 768px) {
+    .hr-layout {
+        display: block;
+    }
+
+    .hr-main,
+    .hr-main-content {
+        width: 100%;
+        margin-left: 0;
+        box-sizing: border-box;
+    }
 }

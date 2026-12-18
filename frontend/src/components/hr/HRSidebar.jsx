@@ -1,16 +1,20 @@
 
+import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
     LayoutDashboard,
     BriefcaseBusiness,
     Users,
-    LogOut
+    LogOut,
+    Menu,
+    X
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
 function HRSidebar() {
     const navigate = useNavigate();
     const { logout } = useAuth();
+    const [sidebarOpen, setSidebarOpen] = useState(false);
 
     const menuItems = [
         {
@@ -35,38 +39,65 @@ function HRSidebar() {
         navigate("/login", { replace: true });
     };
 
+    const closeSidebar = () => {
+        setSidebarOpen(false);
+    };
+
     return (
-        <aside className="hr-sidebar">
-            <h2 className="hr-logo">RecruitEase</h2>
-            <p className="hr-role">HR PANEL</p>
-
-            <nav>
-                {menuItems.map((item) => {
-                    const Icon = item.icon;
-
-                    return (
-                        <NavLink
-                            key={item.name}
-                            to={item.path}
-                            className={({ isActive }) =>
-                                isActive ? "hr-nav-link active" : "hr-nav-link"
-                            }
-                        >
-                            <Icon size={19} />
-                            <span>{item.name}</span>
-                        </NavLink>
-                    );
-                })}
-            </nav>
-
+        <>
             <button
-                className="hr-logout"
-                onClick={handleLogout}
+                type="button"
+                className="hr-mobile-menu-btn"
+                onClick={() => setSidebarOpen(!sidebarOpen)}
+                aria-label="Toggle HR menu"
             >
-                <LogOut size={19} />
-                Logout
+                {sidebarOpen ? <X size={23} /> : <Menu size={23} />}
             </button>
-        </aside>
+
+            {sidebarOpen && (
+                <div
+                    className="hr-sidebar-overlay"
+                    onClick={closeSidebar}
+                />
+            )}
+
+            <aside
+                className={`hr-sidebar ${sidebarOpen ? "hr-sidebar-open" : ""}`}
+            >
+                <h2 className="hr-logo">RecruitEase</h2>
+                <p className="hr-role">HR PANEL</p>
+
+                <nav>
+                    {menuItems.map((item) => {
+                        const Icon = item.icon;
+
+                        return (
+                            <NavLink
+                                key={item.name}
+                                to={item.path}
+                                onClick={closeSidebar}
+                                className={({ isActive }) =>
+                                    isActive
+                                        ? "hr-nav-link active"
+                                        : "hr-nav-link"
+                                }
+                            >
+                                <Icon size={19} />
+                                <span>{item.name}</span>
+                            </NavLink>
+                        );
+                    })}
+                </nav>
+
+                <button
+                    className="hr-logout"
+                    onClick={handleLogout}
+                >
+                    <LogOut size={19} />
+                    Logout
+                </button>
+            </aside>
+        </>
     );
 }
 

@@ -27,7 +27,6 @@ import JobDetails from "./pages/student/JobDetails";
 import StudentApplications from "./pages/student/StudentApplications";
 
 // Protected Route
-
 const ProtectedRoute = ({ children, allowedRoles }) => {
     const { user } = useAuth();
     const token = localStorage.getItem("token");
@@ -39,160 +38,175 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
     const userRole = user.role?.toUpperCase().replace("ROLE_", "");
 
     if (!allowedRoles.includes(userRole)) {
-        return <Navigate to="/login" replace />;
+        return <Navigate to="/" replace />;
     }
 
     return children;
 };
 
-
 function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        {/* Public Routes */}
-        <Route path="/" element={<Home />} />
+    return (
+        <BrowserRouter>
+            <Routes>
 
-        <Route path="/login" element={<Login />} />
-        <Route path="/student/login" element={<Login />} />
+                {/* PUBLIC ROUTES */}
+                <Route path="/" element={<Home />} />
 
-        <Route path="/admin/login" element={<AdminLogin />} />
-        <Route path="/hr/login" element={<HRLogin />} />
+                {/* Student Login */}
+                <Route path="/login" element={<Login />} />
+                <Route path="/student/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
 
-        <Route path="/register" element={<Register />} />
+                {/* HR Login */}
+                <Route path="/hr" element={<HRLogin />} />
+                <Route path="/hr/login" element={<Navigate to="/hr" replace />} />
 
-        {/* Admin Routes */}
-        <Route
-          path="/admin"
-          element={
-            <ProtectedRoute allowedRoles={["ADMIN"]}>
-              <AdminDashboard />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/admin/hr"
-          element={
-            <ProtectedRoute allowedRoles={["ADMIN"]}>
-              <ManageHR />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/admin/companies"
-          element={
-            <ProtectedRoute allowedRoles={["ADMIN"]}>
-              <ManageCompanies />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/admin/jobs"
-          element={
-            <ProtectedRoute allowedRoles={["ADMIN"]}>
-              <ManageJobs />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/admins"
-          element={
-              <ProtectedRoute allowedRoles={["ADMIN"]}>
-                  <ManageAdmins />
-              </ProtectedRoute>
-          }
-        />
-
-        {/* HR Routes */}
-        <Route
-          path="/hr/dashboard"
-          element={
-            <ProtectedRoute allowedRoles={["HR"]}>
-              <HRDashboard />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/hr/jobs"
-          element={
-            <ProtectedRoute allowedRoles={["HR"]}>
-              <HRJobs />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/hr/jobs/:jobId/applicants"
-          element={
-              <ProtectedRoute allowedRoles={["HR"]}>
-                  <HRApplicants />
-              </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/hr/applications"
-          element={
-              <ProtectedRoute allowedRoles={["HR"]}>
-                  <HRApplications />
-              </ProtectedRoute>
-          }
-        />
+                {/* Admin Login */}
+                <Route path="/admin" element={<AdminLogin />} />
+                <Route path="/admin/login" element={<Navigate to="/admin" replace />} />
 
 
-        {/* Student Routes */}
-        <Route
-          path="/student/dashboard"
-          element={
-            <ProtectedRoute allowedRoles={["STUDENT"]}>
-              <StudentDashboard />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/student/profile"
-          element={
-              <ProtectedRoute allowedRoles={["STUDENT"]}>
-                  <StudentProfile />
-              </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/student/jobs"
-          element={
-              <ProtectedRoute allowedRoles={["STUDENT"]}>
-                  <BrowseJobs />
-              </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/student/jobs/:jobId"
-          element={
-              <ProtectedRoute allowedRoles={["STUDENT"]}>
-                  <JobDetails />
-              </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/student/applications"
-          element={
-              <ProtectedRoute allowedRoles={["STUDENT"]}>
-                  <StudentApplications />
-              </ProtectedRoute>
-          }
-        />
+                {/* ADMIN ROUTES */}
+
+                <Route
+                    path="/admin/dashboard"
+                    element={
+                        <ProtectedRoute allowedRoles={["ADMIN"]}>
+                            <AdminDashboard />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/admin/hr"
+                    element={
+                        <ProtectedRoute allowedRoles={["ADMIN"]}>
+                            <ManageHR />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/admin/companies"
+                    element={
+                        <ProtectedRoute allowedRoles={["ADMIN"]}>
+                            <ManageCompanies />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/admin/jobs"
+                    element={
+                        <ProtectedRoute allowedRoles={["ADMIN"]}>
+                            <ManageJobs />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/admin/admins"
+                    element={
+                        <ProtectedRoute allowedRoles={["ADMIN"]}>
+                            <ManageAdmins />
+                        </ProtectedRoute>
+                    }
+                />
 
 
+                {/* HR ROUTES */}
 
-        {/* Unknown URLs */}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
-  );
+                <Route
+                    path="/hr/dashboard"
+                    element={
+                        <ProtectedRoute allowedRoles={["HR"]}>
+                            <HRDashboard />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/hr/jobs"
+                    element={
+                        <ProtectedRoute allowedRoles={["HR"]}>
+                            <HRJobs />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/hr/jobs/:jobId/applicants"
+                    element={
+                        <ProtectedRoute allowedRoles={["HR"]}>
+                            <HRApplicants />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/hr/applications"
+                    element={
+                        <ProtectedRoute allowedRoles={["HR"]}>
+                            <HRApplications />
+                        </ProtectedRoute>
+                    }
+                />
+
+
+                {/* STUDENT ROUTES */}
+
+                <Route
+                    path="/student/dashboard"
+                    element={
+                        <ProtectedRoute allowedRoles={["STUDENT"]}>
+                            <StudentDashboard />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/student/profile"
+                    element={
+                        <ProtectedRoute allowedRoles={["STUDENT"]}>
+                            <StudentProfile />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/student/jobs"
+                    element={
+                        <ProtectedRoute allowedRoles={["STUDENT"]}>
+                            <BrowseJobs />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/student/jobs/:jobId"
+                    element={
+                        <ProtectedRoute allowedRoles={["STUDENT"]}>
+                            <JobDetails />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/student/applications"
+                    element={
+                        <ProtectedRoute allowedRoles={["STUDENT"]}>
+                            <StudentApplications />
+                        </ProtectedRoute>
+                    }
+                />
+
+
+                {/* UNKNOWN URLS */}
+                <Route path="*" element={<Navigate to="/" replace />} />
+
+            </Routes>
+        </BrowserRouter>
+    );
 }
 
 export default App;

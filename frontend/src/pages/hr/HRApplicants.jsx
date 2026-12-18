@@ -11,7 +11,8 @@ import {
     UserCheck,
     Clock,
     Trophy,
-    XCircle
+    XCircle,
+    FileText
 } from "lucide-react";
 
 import HRSidebar from "../../components/hr/HRSidebar";
@@ -29,6 +30,42 @@ function HRApplicants() {
 
     const [searchTerm, setSearchTerm] = useState("");
     const [statusFilter, setStatusFilter] = useState("ALL");
+
+    const [openingResumeId, setOpeningResumeId] = useState(null);
+
+    const [selectedProfile, setSelectedProfile] = useState(null);
+    const [loadingProfile, setLoadingProfile] = useState(false);
+
+    
+    const handleViewProfile = async (studentId) => {
+        console.log("Student ID:", studentId);
+        console.log("Job ID:", jobId);
+
+        try {
+            setLoadingProfile(true);
+            setError("");
+
+            const response = await api.get(
+                `/hr/jobs/${jobId}/applicants/${studentId}/profile`
+            );
+
+            console.log("Profile API Response:", response.data);
+
+            setSelectedProfile(response.data);
+
+        } catch (error) {
+            console.error("Profile API Error:", error);
+            console.error("Error Response:", error.response?.data);
+
+            setError(
+                error.response?.data?.message ||
+                "Unable to load candidate profile."
+            );
+        } finally {
+            setLoadingProfile(false);
+        }
+    };
+
 
     // Fetch Applicants
     const fetchApplicants = async () => {
@@ -94,6 +131,51 @@ function HRApplicants() {
 
         return matchesSearch && matchesStatus;
     });
+
+    const handleViewResume = async (studentId) => {
+        const resumeWindow = window.open("", "_blank");
+
+        if (!resumeWindow) {
+            setError("Please allow pop-ups to view the resume.");
+            return;
+        }
+
+        try {
+            setOpeningResumeId(studentId);
+
+            resumeWindow.document.write("Loading resume...");
+
+            const response = await api.get(
+                `/hr/jobs/${jobId}/applicants/${studentId}/resume`,
+                {
+                    responseType: "blob"
+                }
+            );
+
+            const blob = new Blob([response.data], {
+                type: "application/pdf"
+            });
+
+            const resumeUrl = window.URL.createObjectURL(blob);
+
+            resumeWindow.location.href = resumeUrl;
+
+            setTimeout(() => {
+                window.URL.revokeObjectURL(resumeUrl);
+            }, 60000);
+
+        } catch (error) {
+            resumeWindow.close();
+
+            setError(
+                error.response?.status === 404
+                    ? "Resume is not available for this candidate."
+                    : "Unable to open candidate resume."
+            );
+        } finally {
+            setOpeningResumeId(null);
+        }
+    };
 
     // Application Statistics
     const stats = [
@@ -320,6 +402,35 @@ function HRApplicants() {
 
                                             </div>
 
+                                            <button
+                                                type="button"
+                                                className="hr-view-profile-btn"
+                                                onClick={() => handleViewProfile(applicant.studentId)}
+                                                disabled={!applicant.studentId}
+                                            >
+                                                <UserRound size={16} />
+                                                View Profile
+                                            </button>
+
+                                            {/* View Resume Button */}
+                                            <div className="hr-applicant-resume">
+                                                <button
+                                                    type="button"
+                                                    className="hr-view-resume-btn"
+                                                    onClick={() => handleViewResume(applicant.studentId)}
+                                                    disabled={
+                                                        !applicant.studentId ||
+                                                        openingResumeId === applicant.studentId
+                                                    }
+                                                >
+                                                    <FileText size={16} />
+
+                                                    {openingResumeId === applicant.studentId
+                                                        ? "Opening..."
+                                                        : "View Resume"}
+                                                </button>
+                                            </div>
+
                                             <div className="hr-applicant-status">
 
                                                 <label>
@@ -376,7 +487,77 @@ function HRApplicants() {
 
             </main>
 
+            
+            {/* Candidate Profile Preview Modal */}
+            {selectedProfile && (
+                <div
+                    className="hr-profile-modal-overlay"
+                    onClick={() => setSelectedProfile(null)}
+                >
+                    <div
+                        className="hr-profile-modal"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="hr-profile-modal-header">
+                            <div>
+                                <h2>Candidate Profile</h2>
+                                <p>Complete candidate information</p>
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={() => setSelectedProfile(null)}
+                            >
+                                ×
+                            </button>
+                        </div>
+
+                        <div className="hr-profile-content">
+                            <div className="hr-profile-avatar">
+                                {selectedProfile.name?.charAt(0)?.toUpperCase() || "C"}
+                            </div>
+
+                            <h3>{selectedProfile.name || "Candidate"}</h3>
+                            <p>{selectedProfile.email || "No email available"}</p>
+
+                            <div className="hr-profile-section">
+                                <h4>Personal Information</h4>
+                                <p><strong>Phone:</strong> {selectedProfile.phone || "Not provided"}</p>
+                                <p><strong>Date of Birth:</strong> {selectedProfile.dateOfBirth || "Not provided"}</p>
+                                <p><strong>Address:</strong> {selectedProfile.address || "Not provided"}</p>
+                                <p><strong>City:</strong> {selectedProfile.city || "Not provided"}</p>
+                                <p><strong>State:</strong> {selectedProfile.state || "Not provided"}</p>
+                            </div>
+
+                            <div className="hr-profile-section">
+                                <h4>Education</h4>
+                                <p><strong>College:</strong> {selectedProfile.college || "Not provided"}</p>
+                                <p><strong>Degree:</strong> {selectedProfile.degree || "Not provided"}</p>
+                                <p><strong>Graduation Year:</strong> {selectedProfile.graduationYear || "Not provided"}</p>
+                            </div>
+
+                            <div className="hr-profile-section">
+                                <h4>Skills</h4>
+                                <p>{selectedProfile.skills || "No skills added"}</p>
+                            </div>
+
+                            <div className="hr-profile-section">
+                                <h4>Professional Summary</h4>
+                                <p>{selectedProfile.summary || "No summary added"}</p>
+                            </div>
+
+                            <div className="hr-profile-section">
+                                <h4>Resume</h4>
+                                <p>{selectedProfile.resumeFileName || "No resume uploaded"}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+
         </div>
+
     );
 }
 

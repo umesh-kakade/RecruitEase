@@ -29,9 +29,5 @@ Thumbs.db
 *.log
 
 
-# Backend configuration containing local credentials
-backend/src/main/resources/application.properties
-
-
 # Uploaded resumes and user files
 backend/uploads/

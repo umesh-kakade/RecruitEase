@@ -29,7 +29,7 @@ const AdminSidebar = () => {
     const menuItems = [
         {
             title: "Dashboard",
-            path: "/admin",
+            path: "/admin/dashboard",
             icon: LayoutDashboard
         },
         {
