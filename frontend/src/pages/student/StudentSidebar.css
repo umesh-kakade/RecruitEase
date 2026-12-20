@@ -194,12 +194,32 @@
     display: none;
 }
 
+
 /* ==============================
    RESPONSIVE DESIGN
 ============================== */
 
-@media (max-width: 768px) {
+/* Desktop */
+@media (min-width: 769px) {
+    .student-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 260px;
+        min-width: 260px;
+        height: 100vh;
+        height: 100dvh;
+        transform: none;
+    }
 
+    .student-sidebar-toggle,
+    .student-sidebar-overlay {
+        display: none !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
     .student-sidebar-toggle {
         display: flex;
     }

@@ -581,3 +581,15 @@
         width: 100%;
     }
 }
+
+
+/* Desktop Sidebar Spacing */
+@media (min-width: 769px) {
+    .student-profile-main,
+    .student-page-main {
+        margin-left: 260px;
+        width: calc(100% - 260px);
+        min-width: 0;
+        box-sizing: border-box;
+    }
+}
